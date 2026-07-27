@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioHubCloud • Sequence Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧬 BioHubCloud</a>
+            <a href="ai-assistant.html" class="btn btn-outline-light btn-sm">Bio-AI Chat</a>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <h1 class="mb-4">Sequence Analysis Dashboard</h1>
+        
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">Input Sequence</div>
+                    <div class="card-body">
+                        <textarea id="sequence" class="form-control" rows="6" placeholder="Paste FASTA or raw DNA sequence here...">ATGCGTACGTAGCTAGCTAG</textarea>
+                        <select id="seqType" class="form-select mt-2">
+                            <option value="DNA">DNA</option>
+                            <option value="RNA">RNA</option>
+                        </select>
+                        <button onclick="analyzeSequence()" class="btn btn-primary mt-3 w-100">Analyze Sequence</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">Results (JSON Output)</div>
+                    <div class="card-body">
+                        <pre id="result" class="bg-light p-3 rounded" style="min-height: 200px; white-space: pre-wrap;"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

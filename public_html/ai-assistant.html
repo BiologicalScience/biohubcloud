@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioHubCloud • Bio-AI Assistant</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">🧬 BioHubCloud</a>
+            <a href="dashboard.html" class="btn btn-outline-light btn-sm">Back to Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0">🤖 Bio-AI Assistant — Powered by Gemini + NCBI + UniProt</h4>
+                    </div>
+                    <div class="card-body chat-window" id="chatWindow" style="height: 450px; overflow-y: auto;">
+                        <!-- Chat messages injected by JS -->
+                    </div>
+                    <div class="card-footer">
+                        <div class="input-group">
+                            <input type="text" id="userInput" class="form-control" placeholder="Ask anything about genes, proteins, mutations..." onkeypress="if(event.key==='Enter') sendMessage()">
+                            <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-muted small mt-2 text-center">Multi-key rotation • Grounded in real biological databases • Rich references included</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/ai-chat.js"></script>
+</body>
+</html>
