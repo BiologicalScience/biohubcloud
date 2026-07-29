@@ -1,0 +1,20 @@
+{
+  "name": "virtual-ludu-game",
+  "version": "1.0.0",
+  "description": "Virtual Ludu Game - Play Ludo physically and virtually with video conferencing",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "keywords": ["ludo", "game", "virtual", "webrtc", "multiplayer"],
+  "author": "Virtual Ludu",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
