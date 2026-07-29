@@ -5,6 +5,7 @@ import { WebSocketServer } from 'ws';
 import { v4 as uuidv4 } from 'uuid';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { existsSync } from 'fs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -15,7 +16,14 @@ const wss = new WebSocketServer({ server });
 
 app.use(cors());
 app.use(express.json());
-app.use(express.static(join(__dirname, '../../client/dist')));
+
+// Serve static files from client/dist
+const clientDistPath = join(__dirname, '../../client/dist');
+if (existsSync(clientDistPath)) {
+  app.use(express.static(clientDistPath));
+} else {
+  console.log('⚠️  Client dist not found. Run "npm run build" first.');
+}
 
 // In-memory storage
 const users = new Map();
@@ -145,6 +153,11 @@ app.post('/api/history', (req, res) => {
   res.json(record);
 });
 
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
 // WebSocket for real-time game
 const clients = new Map();
 
@@ -232,11 +245,25 @@ function handleWebSocketMessage(clientId, message) {
       break;
 
     case 'webrtc_signal':
+      // Forward WebRTC signaling for voice/video
+      const targetClient = clients.get(message.targetClientId);
+      if (targetClient && targetClient.ws.readyState === 1) {
+        targetClient.ws.send(JSON.stringify({
+          type: 'webrtc_signal',
+          clientId,
+          signal: message.signal
+        }));
+      }
+      break;
+
+    case 'voice_state':
       broadcastToRoom(client.roomId, {
-        type: 'webrtc_signal',
+        type: 'voice_state',
         clientId,
-        targetClientId: message.targetClientId,
-        signal: message.signal
+        userId: client.userId,
+        username: message.username,
+        isMuted: message.isMuted,
+        isSpeaking: message.isSpeaking
       }, clientId);
       break;
 
@@ -258,12 +285,38 @@ function broadcastToRoom(roomId, message, excludeClientId = null) {
   });
 }
 
-// Serve React app
+// Serve React app - must be after API routes
 app.get('*', (req, res) => {
-  res.sendFile(join(__dirname, '../../client/dist/index.html'));
+  if (existsSync(join(clientDistPath, 'index.html'))) {
+    res.sendFile(join(clientDistPath, 'index.html'));
+  } else {
+    res.status(200).send(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>Virtual Ludu Game</title>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <style>
+            body { font-family: system-ui; background: #1e1b4b; color: white; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+            .container { text-align: center; padding: 2rem; }
+            h1 { font-size: 2rem; margin-bottom: 1rem; }
+            p { color: rgba(255,255,255,0.7); }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <h1>🎯 Virtual Ludu Game</h1>
+            <p>Server is running. Please build the frontend first.</p>
+            <p>Run: npm run build</p>
+          </div>
+        </body>
+      </html>
+    `);
+  }
 });
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 10000;
 server.listen(PORT, () => {
   console.log(`🎮 Virtual Ludu Server running on port ${PORT}`);
+  console.log(`📁 Serving static files from: ${clientDistPath}`);
 });

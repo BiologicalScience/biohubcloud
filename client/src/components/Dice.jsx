@@ -18,7 +18,7 @@ const DiceFace = ({ value, isRolling }) => {
       {dots.map(([x, y], i) => (
         <div
           key={i}
-          className="absolute w-2.5 h-2.5 sm:w-3 sm:h-3 bg-gray-800 rounded-full"
+          className="absolute w-2 h-2 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 bg-gray-800 rounded-full"
           style={{
             left: `${x}%`,
             top: `${y}%`,
@@ -49,7 +49,7 @@ export default function Dice({ onRoll }) {
   };
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-2 sm:gap-3">
       <div
         onClick={handleRoll}
         className={`dice-container bg-gradient-to-br ${playerColors[currentPlayer]} ${
@@ -59,16 +59,16 @@ export default function Dice({ onRoll }) {
         {diceValue ? (
           <DiceFace value={diceValue} isRolling={isRolling} />
         ) : (
-          <span className="text-2xl sm:text-3xl text-white/80">🎲</span>
+          <span className="text-xl sm:text-2xl md:text-3xl text-white/80">🎲</span>
         )}
       </div>
       
       <div className="text-center">
-        <p className="text-sm text-white/60">
-          {isRolling ? 'Rolling...' : gameOver ? 'Game Over' : `${currentPlayer.charAt(0).toUpperCase() + currentPlayer.slice(1)}'s Turn`}
+        <p className="text-xs sm:text-sm text-white/60">
+          {isRolling ? 'Rolling...' : gameOver ? 'Game Over' : `${currentPlayer?.charAt(0).toUpperCase() + currentPlayer?.slice(1)}'s Turn`}
         </p>
         {diceValue && !isRolling && (
-          <p className="text-lg font-bold text-white mt-1">Rolled: {diceValue}</p>
+          <p className="text-base sm:text-lg font-bold text-white mt-1">Rolled: {diceValue}</p>
         )}
       </div>
     </div>

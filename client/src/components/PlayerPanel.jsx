@@ -22,28 +22,28 @@ export default function PlayerPanel({ player, isActive }) {
 
   return (
     <div className={`glass-card ${colors.bg} ${colors.border} border transition-all duration-300 ${
-      isActive ? 'ring-2 ring-white/50 scale-105' : ''
+      isActive ? 'ring-2 ring-white/50 scale-[1.02]' : ''
     }`}>
-      <div className="flex items-center gap-3 mb-3">
-        <div className={`w-10 h-10 rounded-full ${colors.piece} flex items-center justify-center text-lg shadow-lg`}>
+      <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3">
+        <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${colors.piece} flex items-center justify-center text-base sm:text-lg shadow-lg flex-shrink-0`}>
           {player.avatar || '🎮'}
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-semibold text-white truncate">{player.username || `${player.color} Player`}</p>
-          <p className="text-xs text-white/50">{player.rating || 1200} ⭐</p>
+          <p className="font-semibold text-white text-xs sm:text-sm truncate">{player.username || `${player.color} Player`}</p>
+          <p className="text-[10px] sm:text-xs text-white/50">{player.rating || 1200} ⭐</p>
         </div>
         {isActive && (
-          <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+          <div className="w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-full animate-pulse flex-shrink-0"></div>
         )}
       </div>
 
       {/* Progress Bar */}
-      <div className="mb-3">
-        <div className="flex justify-between text-xs text-white/50 mb-1">
+      <div className="mb-2 sm:mb-3">
+        <div className="flex justify-between text-[10px] sm:text-xs text-white/50 mb-1">
           <span>Progress</span>
           <span>{finishedCount}/4 home</span>
         </div>
-        <div className="h-2 bg-black/30 rounded-full overflow-hidden">
+        <div className="h-1.5 sm:h-2 bg-black/30 rounded-full overflow-hidden">
           <div
             className={`h-full ${colors.piece} transition-all duration-500`}
             style={{ width: `${progress}%` }}
@@ -52,18 +52,18 @@ export default function PlayerPanel({ player, isActive }) {
       </div>
 
       {/* Piece Status */}
-      <div className="flex gap-2">
-        <div className="flex-1 text-center p-2 bg-black/20 rounded-lg">
-          <p className="text-lg font-bold text-white">{homeCount}</p>
-          <p className="text-xs text-white/50">Home</p>
+      <div className="flex gap-1.5 sm:gap-2">
+        <div className="flex-1 text-center p-1.5 sm:p-2 bg-black/20 rounded-lg">
+          <p className="text-sm sm:text-lg font-bold text-white">{homeCount}</p>
+          <p className="text-[10px] sm:text-xs text-white/50">Home</p>
         </div>
-        <div className="flex-1 text-center p-2 bg-black/20 rounded-lg">
-          <p className="text-lg font-bold text-white">{boardCount}</p>
-          <p className="text-xs text-white/50">Board</p>
+        <div className="flex-1 text-center p-1.5 sm:p-2 bg-black/20 rounded-lg">
+          <p className="text-sm sm:text-lg font-bold text-white">{boardCount}</p>
+          <p className="text-[10px] sm:text-xs text-white/50">Board</p>
         </div>
-        <div className="flex-1 text-center p-2 bg-black/20 rounded-lg">
-          <p className="text-lg font-bold text-white">{finishedCount}</p>
-          <p className="text-xs text-white/50">Done</p>
+        <div className="flex-1 text-center p-1.5 sm:p-2 bg-black/20 rounded-lg">
+          <p className="text-sm sm:text-lg font-bold text-white">{finishedCount}</p>
+          <p className="text-[10px] sm:text-xs text-white/50">Done</p>
         </div>
       </div>
     </div>
